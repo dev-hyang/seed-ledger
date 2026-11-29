@@ -58,18 +58,25 @@ function enhance(sel) {
 function build(box) {
   const sel = box._sel, list = box.querySelector(".ssel-list"), cur = sel.value, parts = [];
   // 组里的选项可带 data-short（组标题已经写了大类，这里只显示小类）；打字筛选仍按完整文字匹配（打「工作」能找到整组）
-  const opt = (o, inGrp = false) => `<div class="ui-opt ssel-opt${inGrp ? " in-grp" : ""} ${o.value === cur ? "is-cur" : ""} ${o.disabled ? "is-off" : ""}" role="option" aria-selected="${o.value === cur}" data-v="${esc(o.value)}" data-t="${esc(`${o.textContent.trim()} ${o.dataset.short || ""}`.toLowerCase())}"${inGrp && o.dataset.short ? ` aria-label="${esc(o.textContent.trim())}"` : ""}>${esc((inGrp && o.dataset.short) || o.textContent.trim())}</div>`;
+  const opt = (o, inGrp = false) => `<div class="ui-opt ssel-opt${inGrp ? " in-grp" : ""} ${o.value === cur ? "is-cur" : ""} ${o.disabled ? "is-off" : ""}" role="option" aria-selected="${o.value === cur}" data-v="${esc(o.value)}" data-t0="${esc(`${o.textContent.trim()} ${o.dataset.short || ""}`.toLowerCase())}" data-t="${esc(`${o.textContent.trim()} ${o.dataset.short || ""} ${(o.dataset.kw || "").replace(/\|/g, " ")}`.toLowerCase())}"${o.dataset.kw ? ` data-kw="${esc(o.dataset.kw)}"` : ""}${inGrp && o.dataset.short ? ` aria-label="${esc(o.textContent.trim())}"` : ""}>${esc((inGrp && o.dataset.short) || o.textContent.trim())}</div>`;
   for (const n of sel.children) {
     if (n.tagName === "OPTGROUP") { parts.push(`<div class="ssel-grp" data-grp role="presentation">${esc(n.label)}</div>`); for (const o of n.children) parts.push(opt(o, true)); }
     else if (n.tagName === "OPTION") parts.push(opt(n));
   }
   list.innerHTML = parts.join("");
 }
+/** 选项带 data-kw（小类名、例子物品）：是靠关键词而不是名字本身命中的，在选项旁边标出命中的词，用户才知道为什么它出现在这里 */
+function markKw(r, q, hit) {
+  r.querySelector(".ssel-hit")?.remove();
+  if (!q || !hit || !r.dataset.kw || (r.dataset.t0 || "").includes(q)) return;
+  const words = r.dataset.kw.split("|").filter((k) => k.toLowerCase().includes(q)).slice(0, 3);
+  if (words.length) r.insertAdjacentHTML("beforeend", `<small class="ssel-hit">${esc(words.join("、"))}</small>`);
+}
 function filter(box) {
   const q = box.dataset.typed ? box.querySelector(".ssel-in").value.trim().toLowerCase() : "", list = box.querySelector(".ssel-list");
   let any = false;
   list.querySelector(".ssel-empty")?.remove();   // 先清掉上一次的「没有匹配」提示：留着的话，最后一个分组会把它当成自己的可见选项而不收起
-  list.querySelectorAll(".ssel-opt").forEach((r) => { const hit = !q || r.dataset.t.includes(q); r.hidden = !hit; any = any || hit; });
+  list.querySelectorAll(".ssel-opt").forEach((r) => { const hit = !q || r.dataset.t.includes(q); r.hidden = !hit; any = any || hit; markKw(r, q, hit); });
   list.querySelectorAll(".ssel-grp").forEach((g) => { let n = g.nextElementSibling, shown = false; while (n && !n.hasAttribute("data-grp")) { if (!n.hidden) shown = true; n = n.nextElementSibling; } g.hidden = !shown; });
   list.querySelectorAll(".is-hl").forEach((r) => r.classList.remove("is-hl"));
   if (!any) list.insertAdjacentHTML("beforeend", `<div class="ssel-empty muted">${esc(t("没有匹配的选项"))}</div>`);

@@ -167,6 +167,7 @@ input[data-num] { font-variant-numeric: tabular-nums; }
 .ssel-opt.in-grp.is-cur { font-weight: 700; }
 .ssel-opt { padding: 9px 10px; font-size: 14px; font-weight: 400; }   /* 高度、悬停、当前项、禁用态在 .ui-opt */
 .ssel-opt[hidden], .ssel-grp[hidden], .ssel-list[hidden] { display: none; }
+.ssel-hit { margin-left: 8px; font-size: 12px; font-weight: 400; color: var(--sel-accent, #24897d); }   /* 靠小类 / 例子物品命中时，标出命中的词 */
 .ssel-empty { padding: 12px 10px; font-size: 13px; }
 /* 触屏的长下拉：一个和下拉框一样的按钮，点了从底部弹出「搜索 + 清单」面板（shared/ui-select.js） */
 .ssel-btn { position: relative; display: block; box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; min-height: 40px; padding: 9px 34px 9px 12px; border: 1px solid var(--line, #ddd8cc); border-radius: var(--r-sm, 8px); background: var(--surface, #fff); color: var(--ink, #222); font: inherit; font-size: 16px; font-weight: 500; line-height: inherit; text-align: left; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* 和普通输入框同一个盒子：宽度含内边距和边框，不越界 */
