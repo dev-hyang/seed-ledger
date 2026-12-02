@@ -1,3 +1,6 @@
 node_modules/
 .DS_Store
 *.log
+
+# Chinese CLAUDE.md is the maintainer-local source (not shared); CLAUDE.en.md is committed
+CLAUDE.md
