@@ -401,7 +401,7 @@ const EN = {
   "欠款 {a} · 已 {n} 天": "Owes {a} · {n} days",
   "待催账 {n} 位客户，共 {a}": "{n} customer(s) to chase, {a} in total",
   "去催账 ›": "Chase ›",
-  "发布日志": "Release notes",
+  "发布日志": "Release notes", "姐妹站点": "Sister sites", "homeworks 和 sideworks 里的其他站点": "The other sites in homeworks and sideworks",
   "每次更新了什么": "What changed in each update",
   "金额显示": "Amounts",
   "遮挡（外出）": "Hidden (out)",

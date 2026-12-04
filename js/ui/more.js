@@ -14,6 +14,7 @@ import { ACT, FORMS, CHG, INP } from "./actions.js";
 import { PAGE_SIZES, pageSize, setPageSize } from "./pager.js";
 import { moneyModeHTML } from "../core/privacy.js";
 import { filterUI } from "./filters.js";
+import "./sites.js";   // 注册「姐妹站点」弹层（open-sites）
 
 const ROLE = { owner: "创建者", partner: "合伙人（录入 + 批准申请）", staff: "录入员（可录入，不能管成员）", viewer: "只读成员" };
 const KIND_LAB = { sale: "销售单", pay: "收款", adj: "催账调整", purchase: "进货", sreturn: "退货", spay: "打款入池", sfee: "手续费", customer: "客户", brand: "品种", price: "价格", supplier: "种子公司", trip: "送货", town: "镇", setting: "设置", member: "成员" };
@@ -31,6 +32,7 @@ function renderMore(){
       ${mem && perms(S.role).approve ? `<li><button class="row" data-act="open-members"><span class="row-main"><b>${esc(t("成员与邀请"))}</b><small>${esc(t(S.role === "owner" ? "邀请码、批准申请、改角色" : "邀请码、批准申请"))}</small></span><span class="ui-chev" aria-hidden="true">›</span></button></li>` : ""}
       <li><button class="row" data-act="open-conflicts"><span class="row-main"><b>${esc(t("同步冲突"))}</b><small>${esc(t("两个人同时改了同一条记录时，被放弃的那份留在这里"))}</small></span><span class="ui-chev" aria-hidden="true">›</span></button></li>
       <li><button class="row" data-act="open-releases"><span class="row-main"><b>${esc(t("发布日志"))}</b><small>${esc(t("每次更新了什么"))} · v${esc(APP_VERSION)}</small></span><span class="ui-chev" aria-hidden="true">›</span></button></li>
+      <li><button class="row" data-act="open-sites"><span class="row-main"><b>${esc(t("姐妹站点"))}</b><small>${esc(t("homeworks 和 sideworks 里的其他站点"))}</small></span><span class="ui-chev" aria-hidden="true">›</span></button></li>
       <li><button class="row" data-act="open-backup"><span class="row-main"><b>${esc(t("备份与恢复"))}</b><small>${esc(t("导出 / 导入全部数据（JSON）"))}</small></span><span class="ui-chev" aria-hidden="true">›</span></button></li></ul>
     <p class="hint center">${esc(t("稻种账本"))} · <button type="button" class="vlink" data-act="open-releases" aria-label="${esc(t("发布日志"))}">${esc(t("版本"))} v${esc(APP_VERSION)}</button> · ${esc(t("只提供交易记录和风险提示，不构成法律意见。"))}</p>`;
 }
